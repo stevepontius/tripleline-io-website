@@ -818,6 +818,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--fg)}
 @keyframes jxPop{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
 @keyframes jxBeat{0%{stroke-dashoffset:1}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 @media (prefers-reduced-motion:reduce){.jx-node.on .a-draw,.jx-node.on .a-pop,.jx-node.on .a-beat{animation:none}}
+/* the Contact section keeps inside the same left and right edges as the hero graph's outermost words */
+@media (min-width:901px){#contact>.wrap{padding-left:calc(max(16px,env(safe-area-inset-left,0px)) + var(--hxl,0px));padding-right:calc(max(16px,env(safe-area-inset-right,0px)) + var(--hxr,0px))}}
 
 /* ===== Services: four core services in one square, split into quadrants around the TripleLine cube ===== */
 #services .sec-head{margin-inline:auto;justify-items:center;text-align:center}
@@ -1388,7 +1390,11 @@ onScroll();
   // on desktop the graph spans from the left edge of the tripleline.money headline to the right edge of its animation, at the animation's height
   function place(){ const st = jx.style;
     if (wide.matches && ghost){ const L = head ? head.firstElementChild.offsetLeft : ghost.offsetLeft; st.left = L + 'px'; const gh = ghost.offsetHeight, h = Math.round(gh * PINCH); st.top = ghost.offsetTop + (gh - h) / 2 + 'px'; st.width = ghost.offsetLeft + ghost.offsetWidth - L + 'px'; st.height = h + 'px'; st.right = st.bottom = 'auto'; }
-    else st.left = st.top = st.width = st.height = st.right = st.bottom = ''; }
+    else st.left = st.top = st.width = st.height = st.right = st.bottom = '';
+    // share the graph's left and right edges, so the Contact section lines up with them (see hero.css)
+    const gr = jx.parentNode, cs = getComputedStyle(gr), root = document.documentElement.style;
+    if (wide.matches){ root.setProperty('--hxl', Math.max(0, jx.offsetLeft - parseFloat(cs.paddingLeft)) + 'px'); root.setProperty('--hxr', Math.max(0, gr.clientWidth - parseFloat(cs.paddingRight) - jx.offsetLeft - jx.offsetWidth) + 'px'); }
+    else { root.removeProperty('--hxl'); root.removeProperty('--hxr'); } }
   function layout(){
     place();
     const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
